@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiApp.LoginPage"
+             Title="Iniciar sesión">
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Banner "Sin conexión" en tiempo real -->
+        <Label x:Name="BannerSinConexion"
+               Text="Sin conexión a internet"
+               IsVisible="False"
+               BackgroundColor="#C62828" TextColor="White"
+               HorizontalTextAlignment="Center" Padding="8" />
+
+        <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="12" VerticalOptions="Center">
+            <Label Text="Iniciar sesión" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Entry x:Name="UsuarioEntry" Placeholder="Usuario" />
+            <Entry x:Name="PasswordEntry" Placeholder="Contraseña" IsPassword="True" />
+
+            <Label x:Name="ErrorLabel" TextColor="#C62828" IsVisible="False" />
+
+            <Button x:Name="LoginButton" Text="Entrar" Clicked="OnLoginClicked" />
+            <Button x:Name="ReintentarButton" Text="Reintentar" IsVisible="False" Clicked="OnLoginClicked" />
+
+            <ActivityIndicator x:Name="Cargando" IsRunning="False" IsVisible="False" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
